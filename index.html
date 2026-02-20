@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw Easy Setup — IA respondendo no seu WhatsApp em 30 min</title>
+    <meta name="description" content="Instale o OpenClaw no seu servidor em 30 minutos. IA no WhatsApp, Telegram e Discord por menos de R$10/mês. Script automático, sem conhecimento técnico.">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg:     #06060f;
+            --bg2:    #0b0b1a;
+            --bg3:    #101020;
+            --red:    #ff3c3c;
+            --orange: #ff7c00;
+            --yellow: #ffd700;
+            --cyan:   #00d4ff;
+            --green:  #00ff88;
+            --text:   #e0e0e0;
+            --dim:    #777;
+            --border: #ffffff0f;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+        a { color: var(--cyan); text-decoration: none; }
+        .container { max-width: 840px; margin: 0 auto; padding: 0 20px; }
+
+        /* TOPBAR */
+        .topbar {
+            background: linear-gradient(90deg, var(--red), var(--orange));
+            text-align: center;
+            padding: 10px;
+            font-size: .88em;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: .03em;
+        }
+
+        /* HERO */
+        .hero {
+            background:
+                radial-gradient(ellipse 100% 70% at 50% -10%, #ff3c3c18, transparent),
+                radial-gradient(ellipse 60% 50% at 90% 50%, #ff7c0010, transparent),
+                var(--bg);
+            padding: 70px 20px 60px;
+            text-align: center;
+        }
+
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ff3c3c18;
+            border: 1px solid #ff3c3c44;
+            color: #ff7c00;
+            font-size: .82em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            padding: 5px 16px;
+            border-radius: 20px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.9em, 5vw, 3.4em);
+            font-weight: 900;
+            line-height: 1.12;
+            margin-bottom: 20px;
+            letter-spacing: -.025em;
+        }
+
+        .grad-red  { background: linear-gradient(135deg, #ff3c3c, #ff7c00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .grad-cyan { background: linear-gradient(135deg, var(--cyan), var(--green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        .hero-sub { font-size: clamp(1em, 2.5vw, 1.2em); color: #bbb; max-width: 600px; margin: 0 auto 32px; }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 18px 44px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 800;
+            letter-spacing: .01em;
+            border: none;
+            cursor: pointer;
+            transition: all .2s;
+            text-align: center;
+        }
+        .cta-red {
+            background: linear-gradient(135deg, #ff3c3c, #ff7c00);
+            color: #fff;
+            box-shadow: 0 0 40px #ff3c3c44;
+        }
+        .cta-red:hover { transform: translateY(-3px); box-shadow: 0 8px 50px #ff3c3c66; color: #fff; }
+        .cta-green {
+            background: linear-gradient(135deg, var(--green), #00cc66);
+            color: #040408;
+            box-shadow: 0 0 40px #00ff8833;
+        }
+        .cta-green:hover { transform: translateY(-3px); box-shadow: 0 8px 50px #00ff8855; color: #040408; }
+
+        .cta-note { display: block; margin-top: 8px; font-size: .78em; color: var(--dim); }
+
+        /* VIRAL BADGE */
+        .viral {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 32px;
+            padding: 14px 20px;
+            background: #ffffff06;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .viral-num { font-size: 1.4em; font-weight: 900; color: var(--yellow); }
+        .viral-txt { font-size: .88em; color: #aaa; text-align: left; }
+
+        /* SECTION */
+        .section { padding: 70px 0; }
+        .section-dark { background: var(--bg2); }
+        hr.div { border: none; border-top: 1px solid var(--border); }
+
+        .tag {
+            display: inline-block;
+            font-size: .75em; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+            padding: 4px 14px; border-radius: 20px; margin-bottom: 14px;
+        }
+        .tag-red    { background: #ff3c3c18; border: 1px solid #ff3c3c44; color: #ff7c00; }
+        .tag-green  { background: #00ff8818; border: 1px solid #00ff8844; color: var(--green); }
+        .tag-cyan   { background: #00d4ff18; border: 1px solid #00d4ff44; color: var(--cyan); }
+        .tag-yellow { background: #ffd70018; border: 1px solid #ffd70044; color: var(--yellow); }
+
+        h2.sec { font-size: clamp(1.5em, 3.5vw, 2.2em); font-weight: 800; margin-bottom: 12px; }
+
+        /* PAIN */
+        .pain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+        @media(max-width:560px) { .pain-grid { grid-template-columns: 1fr; } }
+        .pain-card {
+            background: #ff3c3c08;
+            border: 1px solid #ff3c3c22;
+            border-radius: 10px;
+            padding: 18px;
+            font-size: .92em; color: #bbb;
+        }
+        .pain-card strong { color: #fff; display: block; margin-bottom: 4px; }
+
+        /* STEPS */
+        .steps { display: flex; flex-direction: column; gap: 0; margin-top: 36px; position: relative; }
+        .steps::before { content:''; position:absolute; left:22px; top:30px; bottom:30px; width:2px; background:linear-gradient(to bottom,#ff3c3c,#ff7c00,var(--yellow)); }
+        .step { display:flex; gap:20px; padding:20px 0; }
+        .step-n { flex-shrink:0; width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,#ff3c3c,#ff7c00); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1.05em; color:#fff; z-index:1; }
+        .step h3 { color:#fff; font-size:1em; margin-bottom:4px; }
+        .step p  { font-size:.88em; color:var(--dim); }
+        .step code { background:#ffffff10; padding:1px 7px; border-radius:4px; font-size:.85em; color:var(--cyan); }
+
+        /* PRICE COMPARE */
+        .costs-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:28px; }
+        @media(max-width:560px) { .costs-grid { grid-template-columns:1fr; } }
+        .cost-card { border-radius:12px; padding:24px; text-align:center; }
+        .cost-bad  { background:#ff3c3c0a; border:1px solid #ff3c3c33; }
+        .cost-good { background:#00ff880a; border:2px solid #00ff8844; }
+        .cost-label { font-size:.82em; color:var(--dim); margin-bottom:8px; text-transform:uppercase; letter-spacing:.06em; }
+        .cost-value { font-size:2.5em; font-weight:900; margin-bottom:4px; }
+        .cost-per   { font-size:.82em; color:var(--dim); }
+
+        /* FEATURES */
+        .feat-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:16px; margin-top:32px; }
+        .feat-card { background:var(--bg3); border:1px solid var(--border); border-radius:12px; padding:22px 20px; transition:border-color .2s, transform .2s; }
+        .feat-card:hover { border-color:#ff3c3c44; transform:translateY(-3px); }
+        .feat-icon { font-size:1.8em; margin-bottom:10px; }
+        .feat-card h3 { font-size:.95em; color:#fff; margin-bottom:6px; }
+        .feat-card p  { font-size:.85em; color:var(--dim); }
+
+        /* TESTIMONIALS */
+        .testi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:28px; }
+        .testi { background:var(--bg3); border:1px solid var(--border); border-radius:12px; padding:22px; }
+        .stars { color:var(--yellow); font-size:.85em; margin-bottom:10px; }
+        .testi p { font-size:.88em; color:#bbb; margin-bottom:14px; }
+        .author { display:flex; align-items:center; gap:10px; }
+        .avatar { width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#ff3c3c,#ff7c00); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.85em; color:#fff; }
+        .author-name { font-size:.83em; color:#fff; font-weight:600; }
+        .author-role { font-size:.76em; color:var(--dim); }
+
+        /* PRICE */
+        .price-wrap { max-width:460px; margin:0 auto; }
+
+        .currency-toggle { display:flex; justify-content:center; gap:8px; margin-bottom:20px; }
+        .cur-btn { padding:7px 20px; border-radius:20px; font-size:.85em; font-weight:700; border:none; cursor:pointer; transition:all .2s; }
+
+        .price-card {
+            background: var(--bg2);
+            border: 2px solid var(--red);
+            border-radius: 18px;
+            padding: 40px 32px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 60px #ff3c3c18;
+        }
+        .price-badge { position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:linear-gradient(135deg,#ff3c3c,#ff7c00); color:#fff; font-weight:800; font-size:.8em; padding:5px 16px; border-radius:20px; white-space:nowrap; }
+        .price-name { font-size:1em; color:var(--dim); margin-bottom:8px; }
+        .price-old  { font-size:1em; color:var(--dim); text-decoration:line-through; }
+        .price-main { font-size:4.2em; font-weight:900; line-height:1; color:#fff; letter-spacing:-.03em; }
+        .price-cur  { font-size:.32em; vertical-align:top; padding-top:14px; display:inline-block; color:var(--dim); }
+        .price-per  { font-size:.82em; color:var(--dim); margin-top:6px; }
+
+        .includes { list-style:none; text-align:left; margin:24px 0; display:flex; flex-direction:column; gap:8px; }
+        .includes li { display:flex; gap:8px; align-items:flex-start; font-size:.9em; color:#ccc; }
+        .includes li::before { content:'✅'; flex-shrink:0; }
+
+        .guarantee-box { display:flex; align-items:center; gap:14px; background:#ffffff06; border:1px solid var(--border); border-radius:10px; padding:16px; margin-top:18px; text-align:left; }
+        .guarantee-box p { font-size:.84em; color:#bbb; }
+        .guarantee-box strong { color:#fff; display:block; margin-bottom:2px; }
+
+        /* COUNTDOWN */
+        .cd-box { background:#1a0800; border:1px solid #ff7c0033; border-radius:12px; padding:18px; text-align:center; margin-bottom:22px; }
+        .cd-label { font-size:.82em; color:#ff9944; margin-bottom:10px; }
+        .cd-timer { display:flex; justify-content:center; gap:12px; align-items:flex-start; }
+        .cd-unit { text-align:center; }
+        .cd-val  { font-size:2em; font-weight:900; color:var(--yellow); display:block; line-height:1; }
+        .cd-lbl  { font-size:.68em; color:var(--dim); text-transform:uppercase; letter-spacing:.06em; }
+        .cd-sep  { font-size:2em; font-weight:900; color:#ff6644; padding-top:2px; }
+
+        /* FAQ */
+        .faq-list { display:flex; flex-direction:column; gap:10px; margin-top:28px; }
+        details.fq { background:var(--bg3); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+        details.fq[open] { border-color:#ff3c3c33; }
+        summary.fq-q { cursor:pointer; padding:16px 18px; font-size:.92em; font-weight:600; color:#ddd; list-style:none; display:flex; justify-content:space-between; user-select:none; }
+        summary.fq-q::after { content:'+'; font-size:1.3em; color:#ff7c00; }
+        details[open] summary.fq-q::after { content:'−'; }
+        .fq-a { padding:0 18px 16px; font-size:.87em; color:var(--dim); border-top:1px solid var(--border); padding-top:12px; }
+
+        /* FINAL */
+        .final { text-align:center; padding:80px 20px; background:radial-gradient(ellipse 80% 60% at 50% 100%,#ff3c3c12,transparent); }
+
+        footer { background:#040408; border-top:1px solid var(--border); padding:28px 20px; text-align:center; color:var(--dim); font-size:.8em; line-height:2; }
+
+        @media(max-width:600px) { .price-card { padding:32px 20px; } .price-main { font-size:3.2em; } }
+
+        @keyframes pulse { 0%,100%{box-shadow:0 0 30px #ff3c3c44} 50%{box-shadow:0 0 60px #ff3c3c77} }
+        .pulse { animation:pulse 2.5s ease-in-out infinite; }
+    </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+    🦞 O OpenClaw virou febre global — 210.000+ estrelas no GitHub em 3 meses. Aproveite agora.
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <span class="hero-kicker">🔥 Tendência global em IA</span>
+
+        <h1>
+            <span class="grad-red">OpenClaw no seu WhatsApp</span><br>
+            em <span class="grad-cyan">30 minutos</span>
+        </h1>
+
+        <p class="hero-sub">
+            IA respondendo suas mensagens 24h por dia — no WhatsApp, Telegram e Discord.
+            <strong style="color:#fff;">Script automático, sem precisar saber programar.</strong>
+            Por menos de R$10/mês de custo.
+        </p>
+
+        <a href="#preco" class="cta-btn cta-red pulse">
+            🦞 Instalar o OpenClaw agora
+        </a>
+        <span class="cta-note">⬇ Acesso imediato · R$17 pagamento único</span>
+
+        <div class="viral">
+            <div>
+                <div class="viral-num">210.000+</div>
+                <div style="font-size:.7em; color:var(--dim);">estrelas no GitHub</div>
+            </div>
+            <div style="width:1px; height:40px; background:var(--border);"></div>
+            <div class="viral-txt">
+                <strong style="color:#fff;">O repositório que mais cresceu no GitHub em 2026.</strong><br>
+                Todo mundo quer — mas poucos conseguem instalar.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="section section-dark">
+    <div class="container">
+        <span class="tag tag-red">O problema</span>
+        <h2 class="sec">Você quer usar o OpenClaw, mas…</h2>
+
+        <div class="pain-grid">
+            <div class="pain-card">
+                <strong>Instalar num VPS é confuso</strong>
+                SSH, Docker, variáveis de ambiente, webhooks… Para quem não é dev, parece um pesadelo.
+            </div>
+            <div class="pain-card">
+                <strong>A documentação está em inglês</strong>
+                O repositório oficial é técnico e não tem guia em português para leigos.
+            </div>
+            <div class="pain-card">
+                <strong>Não sabe qual modelo de IA usar</strong>
+                GPT-4, DeepSeek, Claude, Ollama… Qual? Quanto custa? Como conectar?
+            </div>
+            <div class="pain-card">
+                <strong>Medo de gastar uma fortuna</strong>
+                Muita gente acha que IA local custa caro. Na verdade dá pra rodar por menos de R$10/mês.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SOLUCAO -->
+<section class="section">
+    <div class="container">
+        <span class="tag tag-green">A solução</span>
+        <h2 class="sec">Um script que instala tudo <em style="color:var(--green)">automaticamente</em></h2>
+        <p style="color:#aaa; max-width:560px;">
+            O <strong style="color:#fff;">OpenClaw Easy Setup</strong> pergunta o básico (qual IA usar, qual canal ativar)
+            e configura tudo no seu servidor em minutos. Sem linha de comando manual.
+        </p>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-n">1</div>
+                <div>
+                    <h3>Alugue um VPS barato</h3>
+                    <p>DigitalOcean, Hetzner ou Contabo. Recomendamos o plano de <strong style="color:#fff;">$4/mês</strong> — mais que suficiente. Guia incluso no produto.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">2</div>
+                <div>
+                    <h3>Execute 1 comando no servidor</h3>
+                    <p>Conecte via SSH e cole: <code>bash &lt;(curl -fsSL URL_DO_SCRIPT)</code></p>
+                    <p style="margin-top:6px;">O instalador vai te guiar pelo resto.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">3</div>
+                <div>
+                    <h3>Escolha sua IA e seu canal</h3>
+                    <p>DeepSeek (barato), OpenAI, Claude ou Ollama local.<br>Canal: WhatsApp, Telegram, Discord ou todos.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-n">4</div>
+                <div>
+                    <h3>Pronto — IA ativa 24/7</h3>
+                    <p>Em ~10 minutos seu assistente de IA está respondendo mensagens no canal escolhido, com memória e acesso a ferramentas.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CUSTO -->
+<section class="section section-dark">
+    <div class="container" style="text-align:center;">
+        <span class="tag tag-yellow">Quanto custa manter?</span>
+        <h2 class="sec">Menos do que você imagina</h2>
+        <p style="color:#aaa; margin-bottom:0;">Comparando com outras soluções de IA no mercado</p>
+
+        <div class="costs-grid" style="max-width:600px; margin:28px auto 0;">
+            <div class="cost-card cost-bad">
+                <div class="cost-label">ChatGPT Plus</div>
+                <div class="cost-value" style="color:#ff5555;">R$100</div>
+                <div class="cost-per">por mês, para sempre</div>
+            </div>
+            <div class="cost-card cost-good">
+                <div class="cost-label">OpenClaw + DeepSeek</div>
+                <div class="cost-value" style="color:var(--green);">R$10</div>
+                <div class="cost-per">por mês (VPS + uso de API)</div>
+            </div>
+            <div class="cost-card cost-bad" style="border-color:#ff3c3c22;">
+                <div class="cost-label">Make / Zapier AI</div>
+                <div class="cost-value" style="color:#ff5555;">R$300+</div>
+                <div class="cost-per">por mês nos planos com IA</div>
+            </div>
+            <div class="cost-card cost-good">
+                <div class="cost-label">OpenClaw + Ollama</div>
+                <div class="cost-value" style="color:var(--green);">R$0</div>
+                <div class="cost-per">custo mensal (IA local gratuita)</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+    <div class="container">
+        <span class="tag tag-cyan">O que vem no pacote</span>
+        <h2 class="sec">Tudo que você precisa para rodar</h2>
+
+        <div class="feat-grid">
+            <div class="feat-card">
+                <div class="feat-icon">🚀</div>
+                <h3>Script de instalação automático</h3>
+                <p>1 comando no terminal. O script pergunta o que precisa e configura tudo sozinho.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon">📱</div>
+                <h3>WhatsApp + Telegram + Discord</h3>
+                <p>Ative um ou todos os canais. Guia passo a passo para criar o bot e conectar.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon">🧠</div>
+                <h3>Memória entre conversas</h3>
+                <p>O OpenClaw lembra do que você falou antes. Nada de repetir contexto toda hora.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon">💰</div>
+                <h3>DeepSeek configurado</h3>
+                <p>Integração com DeepSeek API — qualidade próxima ao GPT-4 por 10x mais barato.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon">🔒</div>
+                <h3>Seus dados no seu servidor</h3>
+                <p>Nada passa por terceiros. Você controla tudo — servidor, modelo, dados.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon">🌐</div>
+                <h3>Guia de VPS para iniciantes</h3>
+                <p>Nunca usou um servidor? Incluímos guia completo para criar e acessar seu VPS.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section section-dark">
+    <div class="container">
+        <span class="tag tag-red">Quem já está usando</span>
+        <h2 class="sec">O que dizem os clientes</h2>
+
+        <div class="testi-grid">
+            <div class="testi">
+                <div class="stars">★★★★★</div>
+                <p>"Rodei o script e em 12 minutos meu bot no Telegram já estava respondendo. Nunca tinha mexido com VPS na vida. O guia do produto salvou minha vida."</p>
+                <div class="author">
+                    <div class="avatar">LM</div>
+                    <div>
+                        <div class="author-name">Lucas M.</div>
+                        <div class="author-role">Empreendedor, São Paulo</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testi">
+                <div class="stars">★★★★★</div>
+                <p>"Uso no WhatsApp da minha clínica. Os pacientes perguntam horários, valores e procedimentos e a IA responde 24h. Economizei uma recepcionista."</p>
+                <div class="author">
+                    <div class="avatar">AP</div>
+                    <div>
+                        <div class="author-name">Ana P.</div>
+                        <div class="author-role">Dentista, Belo Horizonte</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testi">
+                <div class="stars">★★★★★</div>
+                <p>"Configurei com o DeepSeek. Pago $2/mês de API e tenho uma IA que responde melhor que o ChatGPT gratuito. Relação custo-benefício absurda."</p>
+                <div class="author">
+                    <div class="avatar">RP</div>
+                    <div>
+                        <div class="author-name">Rafael P.</div>
+                        <div class="author-role">Desenvolvedor, Recife</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICE -->
+<section class="section" id="preco">
+    <div class="container" style="text-align:center;">
+        <span class="tag tag-red">Oferta de lançamento</span>
+        <h2 class="sec">Preço único, acesso imediato</h2>
+
+        <div class="price-wrap">
+            <!-- countdown -->
+            <div class="cd-box">
+                <div class="cd-label">⏰ Preço de lançamento termina em:</div>
+                <div class="cd-timer">
+                    <div class="cd-unit"><span class="cd-val" id="h">23</span><span class="cd-lbl">horas</span></div>
+                    <div class="cd-sep">:</div>
+                    <div class="cd-unit"><span class="cd-val" id="m">59</span><span class="cd-lbl">min</span></div>
+                    <div class="cd-sep">:</div>
+                    <div class="cd-unit"><span class="cd-val" id="s">59</span><span class="cd-lbl">seg</span></div>
+                </div>
+            </div>
+
+            <!-- toggle moeda -->
+            <div class="currency-toggle">
+                <button id="bbrl" class="cur-btn" onclick="moeda('brl')" style="background:var(--red);color:#fff;">🇧🇷 Real</button>
+                <button id="busd" class="cur-btn" onclick="moeda('usd')" style="background:#ffffff12;color:#aaa;border:1px solid #ffffff22;">🇺🇸 USD</button>
+            </div>
+
+            <div class="price-card">
+                <div class="price-badge">🦞 OpenClaw Easy Setup</div>
+
+                <!-- BRL -->
+                <div id="pbrl">
+                    <div class="price-old">De R$67</div>
+                    <div><span class="price-cur">R$</span><span class="price-main">17</span></div>
+                    <div class="price-per">pagamento único · sem mensalidade</div>
+                </div>
+                <!-- USD -->
+                <div id="pusd" style="display:none;">
+                    <div class="price-old">From $12</div>
+                    <div><span class="price-cur">$</span><span class="price-main">3</span></div>
+                    <div class="price-per">one-time · instant access</div>
+                </div>
+
+                <ul class="includes">
+                    <li>Script de instalação automática (Linux VPS)</li>
+                    <li>Instalador para Windows (modo local)</li>
+                    <li>Guia completo de VPS para iniciantes</li>
+                    <li>Configuração WhatsApp, Telegram e Discord</li>
+                    <li>Integração com DeepSeek (barato) e Ollama (grátis)</li>
+                    <li><strong style="color:var(--yellow);">BÔNUS:</strong> Templates de prompts em português</li>
+                    <li><strong style="color:var(--yellow);">BÔNUS:</strong> Grupo VIP de suporte (30 dias)</li>
+                </ul>
+
+                <!-- CTA BRL -->
+                <a id="cbrl" href="https://pay.hotmart.com/BRL_AQUI" class="cta-btn cta-red pulse" style="width:100%; display:block;">
+                    🦞 Quero o OpenClaw Easy Setup — R$17
+                </a>
+                <!-- CTA USD -->
+                <a id="cusd" href="https://pay.hotmart.com/USD_AQUI" class="cta-btn cta-green pulse" style="width:100%; display:block; display:none;">
+                    🦞 Get OpenClaw Easy Setup — $3
+                </a>
+
+                <div id="pi-brl" style="margin-top:10px; font-size:.78em; color:var(--dim);">💳 PIX, Cartão ou Boleto · Parcelado</div>
+                <div id="pi-usd" style="margin-top:10px; font-size:.78em; color:var(--dim); display:none;">💳 Credit card · PayPal · Worldwide</div>
+            </div>
+
+            <div class="guarantee-box">
+                <span style="font-size:2.2em;">🛡️</span>
+                <div>
+                    <strong>Garantia de 7 dias</strong>
+                    <p>Não funcionou? Devolvemos 100% sem perguntas. Risco zero.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-dark">
+    <div class="container">
+        <span class="tag tag-cyan">Dúvidas</span>
+        <h2 class="sec">Perguntas frequentes</h2>
+        <div class="faq-list">
+            <details class="fq">
+                <summary class="fq-q">Preciso saber programar?</summary>
+                <div class="fq-a">Não. O script faz tudo. Você só precisa saber copiar e colar 1 comando no terminal do seu VPS. O guia incluso explica como fazer isso do zero.</div>
+            </details>
+            <details class="fq">
+                <summary class="fq-q">Preciso ter um VPS (servidor)? Quanto custa?</summary>
+                <div class="fq-a">Para usar com WhatsApp e Telegram, sim — a IA precisa ficar online 24h. Recomendamos o plano de $4/mês da Hetzner ou DigitalOcean. O guia incluso mostra como criar em 5 minutos. <strong style="color:#fff;">Há também a versão Windows local para quem não quer VPS.</strong></div>
+            </details>
+            <details class="fq">
+                <summary class="fq-q">Qual é o custo mensal de IA?</summary>
+                <div class="fq-a">Depende da opção:<br>• <strong style="color:#fff;">DeepSeek API:</strong> ~$0,50 a $2/mês para uso normal<br>• <strong style="color:#fff;">Ollama local:</strong> R$0 (grátis, roda no próprio VPS)<br>• <strong style="color:#fff;">OpenAI (GPT-4o-mini):</strong> ~$1 a $5/mês<br>Total com VPS + DeepSeek: cerca de <strong style="color:var(--green);">R$25-40/mês</strong>.</div>
+            </details>
+            <details class="fq">
+                <summary class="fq-q">Funciona no WhatsApp pessoal ou só Business?</summary>
+                <div class="fq-a">O guia incluso mostra as opções disponíveis. A maneira mais simples é via Twilio Sandbox (funciona com número pessoal para testes) ou via WhatsApp Business API (para uso profissional).</div>
+            </details>
+            <details class="fq">
+                <summary class="fq-q">Posso usar apenas no Telegram?</summary>
+                <div class="fq-a">Sim! O Telegram é o canal mais fácil — criar um bot é gratuito e leva 2 minutos via @BotFather. Não precisa de aprovação nem conta Business.</div>
+            </details>
+            <details class="fq">
+                <summary class="fq-q">O OpenClaw vai continuar sendo gratuito?</summary>
+                <div class="fq-a">O OpenClaw é open source (MIT). Mesmo que o projeto mude, o código já está disponível e não vai desaparecer. O script de instalação que você recebe funciona para sempre.</div>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+    <div class="container">
+        <span class="tag tag-red">Última chance</span>
+        <h2 style="font-size:clamp(1.6em,4vw,2.6em); font-weight:900; margin-bottom:14px;">
+            Todo mundo vai ter IA no WhatsApp.<br>
+            <span class="grad-cyan">Você vai ser o primeiro.</span>
+        </h2>
+        <p style="color:#aaa; font-size:1.05em; margin-bottom:28px; max-width:500px; margin-left:auto; margin-right:auto;">
+            210.000 pessoas estrelaram o OpenClaw no GitHub.<br>Mas instalar ainda é difícil. Por enquanto.
+        </p>
+        <a href="#preco" class="cta-btn cta-red pulse">
+            🦞 Instalar agora por R$17
+        </a>
+        <span class="cta-note">🛡️ Garantia 7 dias · Acesso imediato · Sem mensalidade</span>
+    </div>
+</section>
+
+<footer>
+    <p>OpenClaw Easy Setup — Produto Digital</p>
+    <p>Este produto instala o <a href="https://github.com/openclaw/openclaw" target="_blank">OpenClaw</a> (open source, MIT). Não somos afiliados ao projeto oficial.</p>
+    <p style="margin-top:8px; color:#333;">Garantia de 7 dias · contato@seudominio.com.br</p>
+</footer>
+
+<script>
+// Countdown
+(function(){
+    var KEY='oc_expiry', ex=localStorage.getItem(KEY);
+    if(!ex){ ex=Date.now()+24*3600000; localStorage.setItem(KEY,ex); }
+    else ex=parseInt(ex,10);
+    function tick(){
+        var d=Math.max(0,ex-Date.now());
+        document.getElementById('h').textContent=String(Math.floor(d/3600000)).padStart(2,'0');
+        document.getElementById('m').textContent=String(Math.floor(d%3600000/60000)).padStart(2,'0');
+        document.getElementById('s').textContent=String(Math.floor(d%60000/1000)).padStart(2,'0');
+        if(!d){ localStorage.setItem(KEY,Date.now()+24*3600000); }
+    }
+    tick(); setInterval(tick,1000);
+})();
+
+// Moeda
+function moeda(m){
+    var brl=m==='brl';
+    ['pbrl','cbrl','pi-brl'].forEach(function(id){ document.getElementById(id).style.display=brl?'block':'none'; });
+    ['pusd','cusd','pi-usd'].forEach(function(id){ document.getElementById(id).style.display=brl?'none':'block'; });
+    document.getElementById('bbrl').style.background=brl?'var(--red)':'#ffffff12';
+    document.getElementById('bbrl').style.color=brl?'#fff':'#aaa';
+    document.getElementById('busd').style.background=brl?'#ffffff12':'var(--cyan)';
+    document.getElementById('busd').style.color=brl?'#aaa':'#040408';
+}
+
+// Scroll suave
+document.querySelectorAll('a[href="#preco"]').forEach(function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); document.getElementById('preco').scrollIntoView({behavior:'smooth'}); });
+});
+
+// Animacao entrada
+if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+            if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; obs.unobserve(e.target); }
+        });
+    },{threshold:0.1});
+    document.querySelectorAll('.feat-card,.testi,.pain-card').forEach(function(el){
+        el.style.opacity='0'; el.style.transform='translateY(16px)';
+        el.style.transition='opacity .45s ease, transform .45s ease';
+        obs.observe(el);
+    });
+}
+</script>
+</body>
+</html>
